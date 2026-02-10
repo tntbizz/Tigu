@@ -1,0 +1,301 @@
+<!Tigu html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Quest for Tigu 💍</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #fff0f3;
+            --dark-red: #c9184a;
+            --gold: #d4af37;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: radial-gradient(circle, #fff0f3 0%, #ffccd5 100%);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Floating Elements */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.15);
+            font-size: 25px;
+            user-select: none;
+            z-index: -1;
+            animation: float 7s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(201, 24, 74, 0.15);
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+            border: 2px solid white;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .hidden { display: none; }
+        h1 { color: var(--dark-red); font-size: 2.4rem; letter-spacing: 1px; }
+        h3 { color: var(--primary-pink); font-family: sans-serif; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 2px; }
+
+        .options { display: flex; flex-direction: column; gap: 15px; margin-top: 25px; }
+        .option-btn {
+            background: white;
+            border: 1.5px solid var(--soft-pink);
+            padding: 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .option-btn:hover { border-color: var(--primary-pink); background: var(--soft-pink); transform: translateY(-3px); }
+
+        .btn {
+            background: linear-gradient(45deg, var(--dark-red), var(--primary-pink));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(201, 24, 74, 0.3);
+            transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 15px 25px rgba(201, 24, 74, 0.4); }
+
+        /* Games */
+        .memory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+        .memory-card { height: 80px; background: var(--primary-pink); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; color: transparent; border: 2px solid white; }
+        .memory-card.flipped { color: white; background: var(--dark-red); }
+
+        #bubble-area { height: 250px; position: relative; border-radius: 25px; margin-top: 20px; overflow: hidden; background: rgba(255,255,255,0.5); border: 1px solid var(--soft-pink); }
+        .bubble { position: absolute; background: white; border: 2px solid var(--primary-pink); color: var(--dark-red); padding: 8px 15px; border-radius: 30px; cursor: pointer; font-size: 0.9rem; font-weight: bold; }
+
+        .progress-container { width: 100%; background: #eee; border-radius: 20px; margin-top: 20px; border: 1px solid #ddd; }
+        #progress-bar { width: 0%; height: 18px; background: linear-gradient(90deg, var(--primary-pink), var(--gold)); border-radius: 20px; transition: 0.2s; }
+
+        .heart-icon { font-size: 4rem; margin-bottom: 15px; display: block; }
+        .particle { position: fixed; pointer-events: none; z-index: 100; font-size: 2.5rem; }
+        .shake { animation: shake 0.5s both; }
+        @keyframes shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 70% { transform: translateX(-6px); } }
+
+        .signature-box { border: 2px dashed var(--gold); padding: 20px; margin-top: 20px; border-radius: 15px; background: #fffdf5; }
+    </style>
+</head>
+<body>
+
+    <div id="bg-container"></div>
+
+    <div id="page-zero" class="card">
+        <div class="heart-icon">👑</div>
+        <h1>Identity Verification</h1>
+        <p>This experience is reserved strictly for <strong> Tigu</strong>.</p>
+        <p>Are you the woman who captured Rufael's heart forever?</p>
+        <button class="btn" onclick="nextPage('page-zero', 'page-q1')">Yes, I am Tigu 👸</button>
+    </div>
+
+    <div id="page-q1" class="card hidden">
+        <h3>Trial I: The Heart</h3>
+        <p>Who do you love and adore? 😍</p>
+        <div class="options">
+            <button class="option-btn" onclick="handleQ1(true, null, event)">Rufael</button>
+            <button class="option-btn" onclick="handleQ1(false, 'B', event)">Satan</button>
+            <button class="option-btn" onclick="handleQ1(false, 'C', event)">Tuna</button>
+        </div>
+        <div id="feedback-q1" style="margin-top:15px; color:var(--dark-red); font-weight:bold;"></div>
+    </div>
+
+    <div id="page-game-mem" class="card hidden">
+        <h3>Trial II: Harmony</h3>
+        <p>Match the symbols of our future together!</p>
+        <div class="memory-grid" id="memory-grid"></div>
+    </div>
+
+    <div id="page-q2" class="card hidden">
+        <h3>Trial III: The Universe</h3>
+        <p>How many stars are there in your universe? 💫</p>
+        <div class="options">
+            <button class="option-btn" onclick="handleQ2(false, 'A', event)">Septillion gigillion Stars</button>
+            <button class="option-btn" onclick="handleQ2(false, 'B', event)">Who cares</button>
+            <button class="option-btn" onclick="handleQ2(true, null, event)">Only you (😘)</button>
+        </div>
+        <div id="feedback-q2" style="margin-top:15px; color:var(--dark-red); font-weight:bold;"></div>
+    </div>
+
+    <div id="page-game-bubbles" class="card hidden">
+        <h3>Trial IV: Devotion</h3>
+        <p>Catch 10 reasons why you are my everything!</p>
+        <div id="bubble-area"></div>
+        <p style="font-weight: bold; margin-top:10px;">Caught: <span id="pop-count" style="color:var(--dark-red)">0</span>/10</p>
+    </div>
+
+    <div id="page-clicker" class="card hidden">
+        <h3>Trial V: The Flame</h3>
+        <p>Tap the heart to fill our marriage meter with love!</p>
+        <div style="font-size: 5rem; cursor: pointer; user-select: none;" onclick="fillBar(event)">❤️</div>
+        <div class="progress-container"><div id="progress-bar"></div></div>
+    </div>
+
+    <div id="page-q3" class="card hidden">
+        <h3>Final Trial: The Sparkle</h3>
+        <p>What shines bright as a diamond and melts my heart? 🫠</p>
+        <div class="options">
+            <button class="option-btn" onclick="handleQ3(false, 'A', event)">The Sun</button>
+            <button class="option-btn" onclick="handleQ3(false, 'B', event)">Diamond duh</button>
+            <button class="option-btn" onclick="handleQ3(true, null, event)">Tigu's smile</button>
+        </div>
+        <div id="feedback-q3" style="margin-top:15px; color:var(--dark-red); font-weight:bold;"></div>
+    </div>
+
+    <div id="page-final" class="card hidden">
+        <div class="heart-icon">📜</div>
+        <h1>The Reward ❤️</h1>
+        <p>Tigu, you have successfully proven that your love is true and your spirit is unmatched.</p>
+        <p>As we approach our <strong>marriage</strong>, I want you to know that being yours is the greatest honor of my life. I am blessed beyond words to walk this path with you forever. 💍</p>
+        
+        <div class="signature-box">
+            <p style="font-size: 0.8rem; color: #888;">OFFICIAL DECREE</p>
+            <p>I, Tigu, agree to be loved, annoyed, and cherished by Rufael for all eternity.</p>
+            <button class="btn" style="padding: 10px 20px; font-size: 0.9rem;" onclick="this.innerHTML='Signed with Love ✓'; this.style.background='#28a745';">Sign Here ✍️</button>
+        </div>
+
+        <p style="font-size: 0.9rem; margin-top: 20px; font-style: italic;">
+            <strong>Pro Tip:</strong> If you trip on your dress, I'll be too busy crying of joy to realize. 😭
+        </p>
+        <div class="heart-icon" style="font-size: 2.5rem; margin-top: 10px;">👩‍❤️‍👨</div>
+    </div>
+
+    <script>
+        function createBgHearts() {
+            const container = document.getElementById('bg-container');
+            for(let i=0; i<20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'bg-heart'; heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+        createBgHearts();
+
+        function createExplosion(x, y, emojis) {
+            for(let i=0; i<15; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle'; p.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+                p.style.left = x + 'px'; p.style.top = y + 'px';
+                document.body.appendChild(p);
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 200 + 100;
+                p.animate([{ transform: 'translate(-50%, -50%) scale(1)', opacity: 1 }, 
+                           { transform: `translate(calc(-50% + ${Math.cos(angle)*dist}px), calc(-50% + ${Math.sin(angle)*dist}px)) scale(0)`, opacity: 0 }], 
+                           { duration: 1000 });
+                setTimeout(() => p.remove(), 1000);
+            }
+        }
+
+        function triggerDrama() {
+            const card = document.querySelector('.card:not(.hidden)');
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 500);
+        }
+
+        function nextPage(current, next) {
+            document.getElementById(current).classList.add('hidden');
+            document.getElementById(next).classList.remove('hidden');
+            if(next === 'page-game-mem') initMem();
+            if(next === 'page-game-bubbles') initBubbles();
+        }
+
+        function handleQ1(isCorrect, choice, event) {
+            const fb = document.getElementById('feedback-q1');
+            if (isCorrect) { createExplosion(event.clientX, event.clientY, ['❤️','💍']); setTimeout(() => nextPage('page-q1', 'page-game-mem'), 800); }
+            else { triggerDrama(); createExplosion(event.clientX, event.clientY, ['😠','😤']); fb.innerText = (choice === 'B') ? "Istigfirullah" : "Wow, You been lying to meee? I need to call my lawyer"; }
+        }
+
+        function initMem() {
+            const items = ['💍','💍','👑','👑','✨','✨'];
+            const grid = document.getElementById('memory-grid');
+            grid.innerHTML = '';
+            let flipped = [];
+            items.sort(() => 0.5 - Math.random()).forEach(emoji => {
+                const c = document.createElement('div');
+                c.className = 'memory-card'; c.innerHTML = emoji;
+                c.onclick = () => {
+                    if(flipped.length < 2 && !c.classList.contains('flipped')) {
+                        c.classList.add('flipped'); flipped.push(c);
+                        if(flipped.length === 2) {
+                            if(flipped[0].innerHTML === flipped[1].innerHTML) { flipped = []; if(document.querySelectorAll('.flipped').length === 6) setTimeout(() => nextPage('page-game-mem', 'page-q2'), 1000); }
+                            else { setTimeout(() => { flipped.forEach(x => x.classList.remove('flipped')); flipped = []; }, 800); }
+                        }
+                    }
+                };
+                grid.appendChild(c);
+            });
+        }
+
+        function handleQ2(isCorrect, choice, event) {
+            const fb = document.getElementById('feedback-q2');
+            if (isCorrect) { createExplosion(event.clientX, event.clientY, ['⭐','🌠']); setTimeout(() => nextPage('page-q2', 'page-game-bubbles'), 800); }
+            else { triggerDrama(); createExplosion(event.clientX, event.clientY, ['🤌','💔']); fb.innerText = (choice === 'B') ? "Damn" : "Actually thats the smart answer that unfortunately broke my heart"; }
+        }
+
+        function initBubbles() {
+            const area = document.getElementById('bubble-area');
+            const compliments = ['Your Smile', 'Your Soul', 'Your Heart', 'Your Face', 'Our Future', 'Your Support', 'Your Hugs', 'Your Everything'];
+            let count = 0;
+            const loop = setInterval(() => {
+                if(count >= 10) { clearInterval(loop); return; }
+                const b = document.createElement('div');
+                b.className = 'bubble'; b.innerHTML = compliments[Math.floor(Math.random()*compliments.length)];
+                b.style.left = Math.random() * 70 + 10 + '%'; b.style.top = '100%';
+                area.appendChild(b);
+                b.animate([{ top: '100%' }, { top: '-20%' }], { duration: 3500 });
+                b.onclick = (e) => { 
+                    count++; document.getElementById('pop-count').innerText = count; 
+                    createExplosion(e.clientX, e.clientY, ['✨','💖']); b.remove();
+                    if(count === 10) setTimeout(() => nextPage('page-game-bubbles', 'page-clicker'), 800);
+                };
+                setTimeout(() => b.remove(), 3500);
+            }, 900);
+        }
+
+        function fillBar(e) {
+            const bar = document.getElementById('progress-bar');
+            let w = parseInt(bar.style.width) || 0;
+            w += 10; bar.style.width = w + '%';
+            createExplosion(e.clientX, e.clientY, ['❤️']);
+            if(w >= 100) setTimeout(() => nextPage('page-clicker', 'page-q3'), 800);
+        }
+
+        function handleQ3(isCorrect, choice, event) {
+            const fb = document.getElementById('feedback-q3');
+            if (isCorrect) { createExplosion(event.clientX, event.clientY, ['🎊','👰🏻']); setTimeout(() => nextPage('page-q3', 'page-final'), 800); }
+            else { triggerDrama(); createExplosion(event.clientX, event.clientY, ['😩','🌚']); fb.innerText = (choice === 'B') ? "Overated piece of rock?" : "Actually thats the smart answer that unfortunately broke my heart AGAIN!!"; }
+        }
+    </script>
+</body>
+</html>
